@@ -9,11 +9,15 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckMenuItem;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.MouseButton;
+import javafx.scene.layout.BorderPane;
 
 /**
  * FXML Controller class
@@ -46,6 +50,8 @@ public class Lab10FXMLController implements Initializable {
     private RadioMenuItem mediumItem;
     @FXML
     private RadioMenuItem largeItem;
+    @FXML
+    private BorderPane mainPane;
 
     /**
      * Initializes the controller class.
@@ -58,6 +64,24 @@ public class Lab10FXMLController implements Initializable {
         largeItem.setToggleGroup(tg);
         
         closeItem.setDisable(true);
+        
+        newItem.setAccelerator(KeyCombination.keyCombination("Ctrl + N"));
+        
+        ContextMenu popup = new ContextMenu();
+        MenuItem help = new MenuItem("Help");
+        MenuItem inspect = new MenuItem("Inspect");
+        popup.getItems().addAll(help, inspect);
+        mainPane.setOnMouseClicked(e -> {
+            if (e.getButton() == MouseButton.SECONDARY) {
+                popup.show(mainPane, e.getScreenX() - 50, e.getScreenY() - 25 );
+            }
+        });
+        help.setOnAction(e -> {
+            System.out.println("You pressed Help, What do you need help with");
+        });
+        inspect.setOnAction(e -> {
+            System.out.println("You pressed Inspect");
+        });
     }    
 
     @FXML

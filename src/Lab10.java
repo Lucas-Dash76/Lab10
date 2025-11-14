@@ -7,11 +7,13 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javafx.scene.input.KeyCombination;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
+//https://github.com/Lucas-Dash76/Lab10
 
 
 /**
@@ -24,7 +26,7 @@ public class Lab10 extends Application{
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+            launch(args);   
     }
 
     @Override
@@ -37,6 +39,7 @@ public class Lab10 extends Application{
         } catch (IOException ex) {
             Logger.getLogger(Lab10.class.getName()).log(Level.SEVERE, null, ex);
         }
+        
         
     }
     }
